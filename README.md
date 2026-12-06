@@ -1,6 +1,6 @@
 # TelecomRMS
 
-## THIS IS THE SETTING UP OF THE ZMPT101B SENSOR(VOLTAGE SENSOR)
+## CALIBRATION OF THE ZMPT101B SENSOR(VOLTAGE SENSOR)
 
 ZMPT101B Calibration Sketch - ESP32- WROOM version
   
@@ -10,7 +10,7 @@ so the AC wave never goes negative, since the ESP32 can't read negative voltages
 `analogRead` converts voltage to a number from 0 to 4095, so 1.65V (half of 3.3V) comes out as about 2048.
 That's the ADC_MIDPOINT.
 
-```raw - ADC_MIDPOINT```
+`raw - ADC_MIDPOINT`
  the DC offset, leaving a signed number that swings around zero like the real AC wave:
 
 Matches the pin and ADC resolution used in esp32_appliance_monitor.ino
