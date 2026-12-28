@@ -4,8 +4,8 @@
 
 ZMPT101B Calibration Sketch - ESP32- WROOM version
   
-The ZMPT101B output is an AC wave sitting on a DC offset. The module biases its output to about 1.65V (half of 3.3V)
-so the AC wave never goes negative, since the ESP32 can't read negative voltages. With no mains, the pin sits at a steady 1.65V.
+The ZMPT101B Sensor(Voltage Sensor) output is an AC wave sitting on a DC offset. The module biases its output to about 1.65V (half of 3.3V)
+so the AC wave never goes negative, since the ESP32 can't read negative voltages. With no mains(AC), the pin sits at a steady 1.65V.
 
 `analogRead` converts voltage to a number from 0 to 4095, so 1.65V (half of 3.3V) comes out as about 2048.
 That's the ADC_MIDPOINT.
@@ -13,7 +13,7 @@ That's the ADC_MIDPOINT.
 `raw - ADC_MIDPOINT`
  the DC offset, leaving a signed number that swings around zero like the real AC wave:
 
-Matches the pin and ADC resolution used in esp32_appliance_monitor.ino
+Matches the pin and ADC resolution used in esp32_appliance_monitor_V2.ino
 
   **WIRING:**
   
@@ -24,11 +24,11 @@ Matches the pin and ADC resolution used in esp32_appliance_monitor.ino
     ZMPT101B OUT -> ESP32 GPIO34
     
 
-  HOW TO USE:
+  HOW TO CONFIGURE THE SENSOR:
   
    1. Disconnect mains (AC) from the ZMPT101B primary side.
 
-   2. Upload this sketch, open Serial Monitor at 115200 baud.
+   2. Upload this sketch, open Serial Monitor at 115200 baud on your arduino IDE.
 
    3. Carefully reconnect mains to the ZMPT101B primary side.
 
@@ -36,11 +36,12 @@ Matches the pin and ADC resolution used in esp32_appliance_monitor.ino
        the onboard pot if it's pinned near 0 or near 2048 (clipping).
 
    5. With mains connected, measure the real mains voltage with a
-       multimeter across the same live/neutral points.
+       multimeter across the same live/neutral points, use the figures from
+       the measurment to compute step 6
 
    6. Compute: CALIBRATION_FACTOR = multimeter_voltage / Raw_RMS
 
    7. Copy that number into ZMPT_CALIBRATION_FACTOR in
-       esp32_appliance_monitor.ino
+       esp32_appliance_monitor_v2.ino
 
   **SAFETY:** Never touch the module or mains wiring while powered.

@@ -7,7 +7,7 @@
     ZMPT101B GND -> ESP32 GND
     ZMPT101B OUT -> ESP32 GPIO34
 
-  HOW TO USE:
+  HOW TO USE THE ZMPT101B WITH ESP32:
     1. Disconnect mains from the ZMPT101B primary side.
     2. Upload this sketch, open Serial Monitor at 115200 baud.
     3. Carefully reconnect mains to the ZMPT101B primary side.
