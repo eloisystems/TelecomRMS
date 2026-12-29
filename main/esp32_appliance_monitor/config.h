@@ -30,7 +30,9 @@ const int           HZ_EDGES_NEEDED  = 11;       // 10 periods averaged
 const unsigned long HZ_TIMEOUT_US    = 600000UL; // give up after 600 ms
 
 // ---------- Mains presence ----------
-const float MAINS_PRESENT_V = 49.5;   // below this, grid is treated as down
+//const float MAINS_PRESENT_V = 49.5;   // below this, grid is treated as down
+const float MAINS_PRESENT_V = 120.0;
+const float I_DEADBAND      = 0.15;
 
 // ---------- One complete measurement ----------
 struct Reading {

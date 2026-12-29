@@ -165,7 +165,7 @@ BotCallbacks botCallbacks = {
 void setup() {
   Serial.begin(115200);
   delay(2000);                 // lets Serial Monitor connect
-  Serial.println("\n=== Appliance monitor starting ===");
+  Serial.println("\n=== RMS monitor starting ===");
 
   pinMode(RELAY_PIN, OUTPUT);
   setRelayState(false);
